@@ -76,21 +76,15 @@ def create_session() -> Session:
 
 def create_tables() -> None:
 
-<<<<<<< HEAD
-    import src.models.__all_models
-
-=======
->>>>>>> fb86a21 (atualizacao-connection.py)
     engine = create_engine()
 
     # Testa a conexão
     with engine.connect() as connection:
         connection.execute(sa.text("SELECT 1"))
 
-<<<<<<< HEAD
-=======
+    # Aqui chama todas as models existentes.
     from src.models import __all_models
->>>>>>> fb86a21 (atualizacao-connection.py)
+
     ModelBase.metadata.create_all(bind=engine)
 
     print(f"Banco conectado e tabelas verificadas com sucesso! SQLITE={Config.sqlite}")
