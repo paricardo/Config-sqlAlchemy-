@@ -19,7 +19,7 @@ __engine: Engine | None = None
 
 __session_factory: sessionmaker[Session] | None = None
 
-def create_engine(sqlite: bool = False) -> Engine :
+def create_engine() -> Engine :
     """
     Função cria a conexão com o banco de dados
     """
@@ -28,7 +28,7 @@ def create_engine(sqlite: bool = False) -> Engine :
     if __engine is not None:
         return __engine
 
-    if sqlite:
+    if Config.sqlite:
         BASE_DIR.mkdir(parents=True, exist_ok=True)
 
         database_url = f"sqlite:///{SQLITE_PATH}"
@@ -78,7 +78,7 @@ def create_tables() -> None:
 
     import src.models.__all_models
 
-    engine = create_engine(sqlite=Config.sqlite)
+    engine = create_engine()
 
     # Testa a conexão
     with engine.connect() as connection:
@@ -86,4 +86,4 @@ def create_tables() -> None:
 
     ModelBase.metadata.create_all(bind=engine)
 
-    print("Banco conectado e tabelas verificadas com sucesso!")
+    print(f"Banco conectado e tabelas verificadas com sucesso! SQLITE={Config.sqlite}")

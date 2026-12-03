@@ -7,7 +7,7 @@ class Config:
 
     # config sqlite
     sqlite_name = os.getenv("sqlite_name", "db.sqlite3")
-    sqlite = bool(os.getenv("sqlite"))
+    sqlite = os.getenv("SQLITE", "false").lower() == "true"
 
     DB: str = os.getenv("DB", "postgresql+psycopg2")
     DB_USER = os.getenv("DB_USER")
